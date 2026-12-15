@@ -153,7 +153,10 @@ function Technique(){return <section className="page-section"><SectionHeading ki
 function Premium({ session, ready, onChange }) {
   const [result, setResult] = useState(null);
   const [attempt, setAttempt] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
   const uid = session?.user.id;
+  const payment = new URLSearchParams(window.location.search).get('payment');
   useEffect(() => {
     if (!uid) return;
     let live = true;
@@ -163,11 +166,26 @@ function Premium({ session, ready, onChange }) {
     return ()=>{live=false;};
   },[uid,attempt]);
   const current = result?.uid===uid && result?.attempt===attempt ? result : null;
+  async function checkout() {
+    if (busy || !uid) return;
+    setBusy(true); setCheckoutError('');
+    try {
+      const {data,error} = await supabase.functions.invoke('create-checkout', {body:{}, headers:{Authorization:`Bearer ${session.access_token}`}});
+      if(error) {
+        let message=error.message;
+        try { const detail=await error.context.json(); message=detail.error || message; } catch { /* retain default error */ }
+        throw new Error(message);
+      }
+      if (!data?.url || new URL(data.url).origin !== 'https://checkout.stripe.com') throw new Error('Checkout URL unavailable.');
+      window.location.assign(data.url);
+    } catch(error) { setCheckoutError(error.message || 'Checkout failed. Please retry.'); setBusy(false); }
+  }
   if (uid && current?.data) return <Program data={current.data}/>;
-  return <section className="page-section"><SectionHeading kicker="02 / PREMIUM PROGRAM" title="13 WEEKS." accent="ONE GOAL." description="Three training phases: hypertrophy, strength and peaking."/><div className="auth-card"><span className="eyebrow">MEMBERS ONLY / LOCKED</span><h3>{!ready || (uid && !current) ? 'Checking access…' : 'Unlock the full program'}</h3><p>{!uid ? 'Sign in or create an account to continue.' : 'Your account needs a verified program purchase. Payments are not available yet.'}</p>{current?.error && <p role="alert">Unable to check access: {current.error}</p>}{!uid ? <button className="primary" onClick={()=>onChange('account')}>Sign in / Register</button> : <button className="secondary" onClick={()=>setAttempt(x=>x+1)}>Refresh access</button>}</div></section>;
+  const checking = !ready || (uid && !current);
+  return <section className="page-section"><SectionHeading kicker="02 / PREMIUM PROGRAM" title="13 WEEKS." accent="ONE GOAL." description="Three training phases: hypertrophy, strength and peaking."/><div className="auth-card"><span className="eyebrow">MEMBERS ONLY / LOCKED</span><h3>{checking ? 'Checking access…' : 'Unlock the full program'}</h3><p>13-week strength program · S$19.90 · One-time purchase.</p>{payment==='success' && <p>Checkout completed. Access will appear after payment verification. Click Refresh access if needed.</p>}{payment==='cancelled' && <p>Checkout cancelled. You can try again.</p>}{current?.error && <p role="alert">Unable to check access: {current.error}</p>}{checkoutError && <p role="alert">{checkoutError}</p>}{!ready ? null : !uid ? <button className="primary" onClick={()=>onChange('account')}>Sign in / Register</button> : <><button className="primary" disabled={busy || checking || !!current?.error} onClick={checkout}>{busy?'Opening checkout…':'Unlock program — S$19.90'}</button> <button className="secondary" disabled={checking || busy} onClick={()=>setAttempt(x=>x+1)}>Refresh access</button></>}</div></section>;
 }
 export default function App(){
-  const [active,setActive]=useState('lifts');
+  const [active,setActive]=useState(()=>new URLSearchParams(window.location.search).has('payment')?'program':'lifts');
   const [session,setSession]=useState(null);
   const [ready,setReady]=useState(false);
   const [recovery,setRecovery]=useState(false);
