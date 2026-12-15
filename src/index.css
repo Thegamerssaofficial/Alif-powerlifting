@@ -1,1 +1,2 @@
 @import "tailwindcss";
+:root{font-family:Inter,Arial,Helvetica,sans-serif;color:#f4f4f5;background:#09090b;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-width:320px}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #ff5966;outline-offset:4px}::selection{background:#b91c2b;color:white}html{scroll-behavior:smooth;scroll-padding-top:110px}a{color:inherit}button{color:inherit}

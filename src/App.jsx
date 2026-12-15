@@ -1,94 +1,8 @@
 import React, { useState } from 'react';
-import { Play, Calendar, Video, Activity, Dumbbell, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { InstagramEmbed } from 'react-social-media-embed';
+import './App.css';
 
-const Header = ({ activeTab, setActiveTab }) => {
-  const tabs = [
-    { id: 'lifts', label: 'My Best Lifts', icon: Activity },
-    { id: 'program', label: 'My Program', icon: Calendar },
-    { id: 'split', label: 'Training Split for Casuals', icon: Dumbbell },
-    { id: 'technique', label: 'Technique', icon: Video },
-  ];
-
-  return (
-    <header className="sticky top-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center py-4">
-          {/* Logo / Title */}
-          <div className="flex items-center gap-3 mb-4 md:mb-0">
-            <div className="bg-red-600 p-2 rounded-lg">
-              <Dumbbell className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-xl font-black text-white tracking-wider uppercase">Alif<span className="text-red-600"> Powerlifting</span></h1>
-              <p className="text-xs text-zinc-400 font-medium tracking-widest">Powerlifting Athlete</p>
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <nav className="flex space-x-1 sm:space-x-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-md font-bold transition-all duration-300 whitespace-nowrap ${
-                    isActive 
-                      ? 'bg-red-600 text-white shadow-lg shadow-red-600/20' 
-                      : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-zinc-500'}`} />
-                  {tab.label}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
-    </header>
-  );
-};
-
-const VideoPlaceholder = ({ title, date, pr, igUrl }) => (
-  <div className="flex flex-col gap-3">
-    {/* Instagram Embed or Dark Placeholder */}
-    {igUrl ? (
-      <div className="w-full rounded-xl overflow-hidden shadow-lg bg-white flex justify-center">
-        <InstagramEmbed url={igUrl} width="100%" />
-      </div>
-    ) : (
-      <div className="group relative rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800 aspect-video flex flex-col justify-end">
-        <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 group-hover:scale-105 transition-transform duration-500">
-           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiMzZjNmNDYiLz48L3N2Zz4=')] opacity-30"></div>
-        </div>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="bg-red-600/90 text-white p-4 rounded-full shadow-lg shadow-red-900/50 transform group-hover:scale-110 transition-transform">
-            <Play className="w-8 h-8 fill-current ml-1" />
-          </div>
-        </div>
-      </div>
-    )}
-
-    {/* Custom Title and Tags (Moved below the embed for better spacing) */}
-    <div className="flex justify-between items-start px-1">
-      <div>
-        <h3 className="text-lg font-bold text-white leading-tight">{title}</h3>
-        <p className="text-sm text-zinc-400 mt-1">{date}</p>
-      </div>
-      {pr && (
-        <span className="bg-red-600 text-white text-xs font-black px-2 py-1 rounded uppercase tracking-wide mt-1">
-          PR
-        </span>
-      )}
-    </div>
-  </div>
-);
-
-const MyLiftsTab = () => {
-  const lifts = [
+const lifts = [
     { id: 1, title: 'Squat - 210kg (463 lbs)', date: 'Feb 12, 2026', pr: true, igUrl: 'https://www.instagram.com/p/DUpOwMZjC8V/' },
     { id: 2, title: 'Deadlift - 215kg (474 lbs)', date: 'Sep 28, 2026', pr: true, igUrl: 'https://www.instagram.com/p/DdxwTY0T3PJ/' },
     { id: 3, title: 'Bench Press - 80kg (176 lbs)', date: 'Sep 21, 2025', pr: false, igUrl: 'https://www.instagram.com/p/DO2WJ4iDFLG/' },
@@ -96,27 +10,7 @@ const MyLiftsTab = () => {
     { id: 5, title: 'Deadlift - 200kg x 2 reps', date: 'Sep 17, 2026', pr: false, igUrl: 'https://www.instagram.com/p/DdYMu1PzJNj/' },
     { id: 6, title: 'Bench Press - 72.5kg x 3 reps', date: 'Aug 27, 2026', pr: false, igUrl: 'https://www.instagram.com/p/DOVqrJQjKKk/' },
   ];
-
-  return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="mb-8">
-        <h2 className="text-3xl font-black text-white uppercase tracking-tight">My Best PRs <span className="text-red-500">Lifts</span></h2>
-        <p className="text-zinc-400 mt-2 max-w-2xl">A collection of my top competition lifts and recent personal records. Tracking progress one plate at a time.</p>
-      </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {lifts.map((lift) => (
-          <VideoPlaceholder key={lift.id} title={lift.title} date={lift.date} pr={lift.pr} igUrl={lift.igUrl} />
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const MyProgramTab = () => {
-  const [selectedBlock, setSelectedBlock] = useState(1);
-
-  const blocks = [
+const blocks = [
     {
       id: 1,
       name: 'Block 1: Hypertrophy',
@@ -145,10 +39,108 @@ const MyProgramTab = () => {
       description: 'Dissipating fatigue and mastering maximal attempts. Ends with PR / Mock Meet!',
     }
   ];
-
-  const currentBlock = blocks.find((b) => b.id === selectedBlock);
-
-  const program = [
+const casualProgram = [
+    {
+      day: 'Day 1',
+      title: 'Push day ',
+      focus: 'Upper Body Primary(Chest, Shoulders, Triceps)',
+      exercises: [
+        { name: 'Bench Press', sets: '1 x 1 @ 8, 4 x 5 @ 75%' },
+        { name: 'incline dumbbell Bench Press', sets: '4 x 8 @ 65%' },
+        { name: 'Shoulder press', sets: '3 x 10 ' },
+        { name: 'Rear Delt Flyes', sets: '3 x 12' },
+        { name: 'lat raise', sets: '3 x 12' },
+        { name: 'Tricep Extensions', sets: '3 x 12' },
+        { name: 'Skull crushers', sets: '3 x 12' }
+      ]
+    },
+    {
+      day: 'Day 2',
+      title: 'Squat, Deadlift & Accessories',
+      focus: 'Squat priority and legs accessories',
+      Ps: 'Light deadlift including alternatives',
+      exercises: [
+        { name: 'Comp Bench Press', sets: '1 x 1 @ 8, 5 x 4 @ 80%' },
+        { name: 'Close Grip Bench', sets: '3 x 8 @ 70%' },
+        { name: 'Chest Supported Rows', sets: '4 x 10' },
+        { name: 'Tricep Extensions', sets: '3 x 12' }
+      ]
+    },
+    {
+      day: 'Day 3',
+      title: 'Pull day with Bench Press & Accessories',
+      focus: 'Full Body Power',
+      exercises: [
+        { name: 'Bench press', sets: '1 x 1 @ 8, 3 x 4 @ 80%' },
+        { name: 'Tempo Squat (3-0-0)', sets: '3 x 6 @ 65%' },
+        { name: 'Hamstring Curls', sets: '3 x 12' },
+        { name: 'Lat Pulldowns', sets: '4 x 10' }
+      ]
+    },
+    {
+      day: 'Day 4',
+      title: 'Rest & Active Recovery',
+      focus: 'Recovery',
+      isRest: true,
+      exercises: [
+        { name: 'Light Cardio', sets: '20-30 mins' },
+        { name: 'Mobility Routine', sets: '15 mins' }
+      ]
+    },
+    {
+      day: 'Day 5',
+      title: 'Lower Body Power & Accessories',
+      focus: 'Deadlift priority and squat accessories ',
+      exercises: [
+        { name: 'Comp Deadlift', sets: '1 x 1 @ 8, 3 x 4 @ 80%' },
+        { name: 'Tempo Squat (3-0-0)', sets: '3 x 6 @ 65%' },
+        { name: 'Hamstring Curls', sets: '3 x 12' },
+        { name: 'Lat Pulldowns', sets: '4 x 10' }
+      ]
+    },
+    {
+      day: 'Day 6',
+      title: 'upper body power with Bench Press & Arm accessories',
+      focus: 'Full Body Power',
+      exercises: [
+        { name: 'Comp Deadlift', sets: '1 x 1 @ 8, 3 x 4 @ 80%' },
+        { name: 'Tempo Squat (3-0-0)', sets: '3 x 6 @ 65%' },
+        { name: 'Hamstring Curls', sets: '3 x 12' },
+        { name: 'Lat Pulldowns', sets: '4 x 10' }
+      ]
+    },
+    {
+      day: 'Day 7',
+      title: 'Rest & Active Recovery',
+      focus: 'Recovery',
+      isRest: true,
+      exercises: [
+        { name: 'Light Cardio', sets: '20-30 mins' },
+        { name: 'Mobility Routine', sets: '15 mins' }
+      ]
+    },
+  ];
+const techniques = [
+    {
+      lift: 'The Squat',
+      description: 'Low bar back squat focusing on hip drive and maintaining a rigid core.',
+      cues: ['Create a shelf with rear delts', 'Brace 360 degrees against the belt', 'Root feet into the floor (tripod foot)', 'Drive back into the bar out of the hole'],
+      videoTitle: 'Squat Form Checklist'
+    },
+    {
+      lift: 'The Bench Press',
+      description: 'Comp bench setup with moderate arch and leg drive optimization.',
+      cues: ['Squeeze shoulder blades together and down', 'Set feet flat and create tension', 'Bend the bar apart to engage lats', 'Push yourself away from the bar'],
+      videoTitle: 'Bench Press Arch & Drive'
+    },
+    {
+      lift: 'The Deadlift',
+      description: 'Sumo stance deadlift prioritizing wedge and slack pulling.',
+      cues: ['Hips close to the bar', 'Pull the slack out before initiating', 'Push the floor away (leg press)', 'Squeeze glutes at lockout, no overextension'],
+      videoTitle: 'Sumo Wedge Technique'
+    }
+  ];
+function getProgram(currentBlock) { return [
     {
       day: 'Day 1',
       title: 'Push Day',
@@ -231,359 +223,46 @@ const MyProgramTab = () => {
         { name: 'Mobility Routine', sets: '15 mins' }
       ]
     },
-  ];
+  ]; }
 
-  return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-      {/* Header & 3-Month Overview */}
-      <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h2 className="text-3xl font-black text-white uppercase tracking-tight">
-            13-Week <span className="text-red-500">Program Cycle</span>
-          </h2>
-          <p className="text-zinc-400 mt-2 max-w-2xl">
-            Full 3-month macrocycle divided into 3 distinct training blocks leading up to a final PR / Mock Meet test. Select a block below to see how SBD volume and intensity adjust.
-          </p>
-        </div>
-        <div className="bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2 flex items-center gap-2 w-max">
-          <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-          <span className="text-sm font-bold text-zinc-200">3-Month Full Cycle (13 Weeks)</span>
-        </div>
-      </div>
-
-      {/* 3 Training Block Selector Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        {blocks.map((block) => {
-          const isSelected = block.id === selectedBlock;
-          return (
-            <button
-              key={block.id}
-              onClick={() => setSelectedBlock(block.id)}
-              className={`text-left p-5 rounded-xl border transition-all duration-300 cursor-pointer ${
-                isSelected
-                  ? 'bg-red-600/10 border-red-500 shadow-lg shadow-red-600/10'
-                  : 'bg-zinc-900 border-zinc-800 hover:border-zinc-700'
-              }`}
-            >
-              <div className="flex justify-between items-center mb-2">
-                <span className={`text-xs font-black uppercase px-2.5 py-1 rounded ${
-                  isSelected ? 'bg-red-600 text-white' : 'bg-zinc-800 text-zinc-400'
-                }`}>
-                  {block.duration}
-                </span>
-                <span className="text-xs font-semibold text-zinc-400">
-                  {block.volume} • {block.intensity}
-                </span>
-              </div>
-              <h3 className="text-lg font-black text-white mt-2">{block.name}</h3>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{block.description}</p>
-              <div className="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between">
-                <span className="text-xs text-zinc-500 font-semibold uppercase">SBD Prescription:</span>
-                <span className="text-xs font-bold text-red-400">{block.sbdScheme.split(' (')[0]}</span>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* End of Block 3 Goal Banner */}
-      <div className={`mb-10 rounded-xl p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors ${
-        selectedBlock === 3 
-          ? 'bg-gradient-to-r from-red-950/60 to-zinc-900 border-red-500/60' 
-          : 'bg-zinc-900/60 border-zinc-800'
-      }`}>
-        <div className="flex items-center gap-3">
-          <div className="bg-red-600 text-white font-black text-xs px-3 py-1.5 rounded uppercase tracking-wider">
-            End of Block 3 Goal
-          </div>
-          <p className="text-sm text-zinc-200 font-semibold">
-            Max Out & Hit New Personal Records (PR) on Squat, Bench, and Deadlift!
-          </p>
-        </div>
-        <span className="text-xs text-zinc-400 font-medium">
-          Currently viewing: <strong className="text-white">{currentBlock.name}</strong>
-        </span>
-      </div>
-
-      {/* Weekly 7-Day Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {program.map((day, idx) => (
-          <div
-            key={idx}
-            className={`relative rounded-xl border p-6 flex flex-col ${
-              day.isRest ? 'bg-zinc-900/40 border-zinc-800/50' : 'bg-zinc-900 border-zinc-800'
-            }`}
-          >
-            <div className="flex justify-between items-start mb-4 gap-2">
-              <div>
-                <span className="text-red-500 font-bold text-sm tracking-wider uppercase">{day.day}</span>
-                <h3 className="text-xl font-bold text-white mt-1">{day.title}</h3>
-                {day.note && (
-                  <p className="text-xs text-amber-400/90 font-medium mt-1">{day.note}</p>
-                )}
-              </div>
-              <span
-                className={`text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap ${
-                  day.isRest ? 'bg-emerald-500/10 text-emerald-400' : 'bg-zinc-800 text-zinc-300'
-                }`}
-              >
-                {day.focus}
-              </span>
-            </div>
-
-            <div className="space-y-3 flex-grow mt-2">
-              {day.exercises.map((ex, exIdx) => (
-                <div
-                  key={exIdx}
-                  className={`flex flex-col sm:flex-row sm:justify-between sm:items-center p-3 rounded-lg transition-colors gap-1 ${
-                    ex.isSBD
-                      ? 'bg-red-950/30 border border-red-500/30'
-                      : 'bg-zinc-950/50 hover:bg-zinc-950'
-                  }`}
-                >
-                  <span className="text-zinc-200 font-medium flex items-center gap-2">
-                    <ChevronRight className="w-4 h-4 text-red-600 shrink-0" />
-                    {ex.name}
-                  </span>
-                  <span className={`text-sm font-semibold ${ex.isSBD ? 'text-red-400' : 'text-zinc-400'}`}>
-                    {ex.sets}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const TrainingSplitTab = () => {
-  const program = [
-    {
-      day: 'Day 1',
-      title: 'Push day ',
-      focus: 'Upper Body Primary(Chest, Shoulders, Triceps)',
-      exercises: [
-        { name: 'Bench Press', sets: '1 x 1 @ 8, 4 x 5 @ 75%' },
-        { name: 'incline dumbbell Bench Press', sets: '4 x 8 @ 65%' },
-        { name: 'Shoulder press', sets: '3 x 10 ' },
-        { name: 'Rear Delt Flyes', sets: '3 x 12' },
-        { name: 'lat raise', sets: '3 x 12' },
-        { name: 'Tricep Extensions', sets: '3 x 12' },
-        { name: 'Skull crushers', sets: '3 x 12' }
-      ]
-    },
-    {
-      day: 'Day 2',
-      title: 'Squat, Deadlift & Accessories',
-      focus: 'Squat priority and legs accessories',
-      Ps: 'Light deadlift including alternatives',
-      exercises: [
-        { name: 'Comp Bench Press', sets: '1 x 1 @ 8, 5 x 4 @ 80%' },
-        { name: 'Close Grip Bench', sets: '3 x 8 @ 70%' },
-        { name: 'Chest Supported Rows', sets: '4 x 10' },
-        { name: 'Tricep Extensions', sets: '3 x 12' }
-      ]
-    },
-    {
-      day: 'Day 3',
-      title: 'Pull day with Bench Press & Accessories',
-      focus: 'Full Body Power',
-      exercises: [
-        { name: 'Bench press', sets: '1 x 1 @ 8, 3 x 4 @ 80%' },
-        { name: 'Tempo Squat (3-0-0)', sets: '3 x 6 @ 65%' },
-        { name: 'Hamstring Curls', sets: '3 x 12' },
-        { name: 'Lat Pulldowns', sets: '4 x 10' }
-      ]
-    },
-    {
-      day: 'Day 4',
-      title: 'Rest & Active Recovery',
-      focus: 'Recovery',
-      isRest: true,
-      exercises: [
-        { name: 'Light Cardio', sets: '20-30 mins' },
-        { name: 'Mobility Routine', sets: '15 mins' }
-      ]
-    },
-    {
-      day: 'Day 5',
-      title: 'Lower Body Power & Accessories',
-      focus: 'Deadlift priority and squat accessories ',
-      exercises: [
-        { name: 'Comp Deadlift', sets: '1 x 1 @ 8, 3 x 4 @ 80%' },
-        { name: 'Tempo Squat (3-0-0)', sets: '3 x 6 @ 65%' },
-        { name: 'Hamstring Curls', sets: '3 x 12' },
-        { name: 'Lat Pulldowns', sets: '4 x 10' }
-      ]
-    },
-    {
-      day: 'Day 6',
-      title: 'upper body power with Bench Press & Arm accessories',
-      focus: 'Full Body Power',
-      exercises: [
-        { name: 'Comp Deadlift', sets: '1 x 1 @ 8, 3 x 4 @ 80%' },
-        { name: 'Tempo Squat (3-0-0)', sets: '3 x 6 @ 65%' },
-        { name: 'Hamstring Curls', sets: '3 x 12' },
-        { name: 'Lat Pulldowns', sets: '4 x 10' }
-      ]
-    },
-    {
-      day: 'Day 7',
-      title: 'Rest & Active Recovery',
-      focus: 'Recovery',
-      isRest: true,
-      exercises: [
-        { name: 'Light Cardio', sets: '20-30 mins' },
-        { name: 'Mobility Routine', sets: '15 mins' }
-      ]
-    },
-  ];
-
-  return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h2 className="text-3xl font-black text-white uppercase tracking-tight">Training <span className="text-red-500">Split</span></h2>
-          <p className="text-zinc-400 mt-2 max-w-2xl">Hypertrophy & Strength block leading up to the Winter Open. Focus on building base volume.</p>
-        </div>
-        <div className="bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2 flex items-center gap-2 w-max">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span className="text-sm font-medium text-zinc-300">For Casual/Intermediate Athletes</span>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {program.map((day, idx) => (
-          <div key={idx} className={`relative rounded-xl border p-6 flex flex-col ${day.isRest ? 'bg-zinc-900/50 border-zinc-800/50' : 'bg-zinc-900 border-zinc-800'}`}>
-            <div className="flex justify-between items-start mb-6 gap-2">
-              <div>
-                <span className="text-red-500 font-bold text-sm tracking-wider uppercase">{day.day}</span>
-                <h3 className="text-xl font-bold text-white mt-1">{day.title}</h3>
-                {day.Ps && (
-                  <p className="text-xs text-amber-400/90 font-medium mt-1">PS: {day.Ps}</p>
-                )}
-              </div>
-              <span className={`text-xs font-semibold px-3 py-1 rounded-full ${day.isRest ? 'bg-emerald-500/10 text-emerald-400' : 'bg-zinc-800 text-zinc-300'}`}>
-                {day.focus}
-              </span>
-            </div>
-
-            <div className="space-y-3 flex-grow">
-              {day.exercises.map((ex, exIdx) => (
-                <div key={exIdx} className="flex justify-between items-center p-3 rounded-lg bg-zinc-950/50 hover:bg-zinc-950 transition-colors">
-                  <span className="text-zinc-200 font-medium flex items-center gap-2">
-                    <ChevronRight className="w-4 h-4 text-red-600" />
-                    {ex.name}
-                  </span>
-                  <span className="text-zinc-400 text-sm">{ex.sets}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const TechniqueTab = () => {
-  const techniques = [
-    {
-      lift: 'The Squat',
-      description: 'Low bar back squat focusing on hip drive and maintaining a rigid core.',
-      cues: ['Create a shelf with rear delts', 'Brace 360 degrees against the belt', 'Root feet into the floor (tripod foot)', 'Drive back into the bar out of the hole'],
-      videoTitle: 'Squat Form Checklist'
-    },
-    {
-      lift: 'The Bench Press',
-      description: 'Comp bench setup with moderate arch and leg drive optimization.',
-      cues: ['Squeeze shoulder blades together and down', 'Set feet flat and create tension', 'Bend the bar apart to engage lats', 'Push yourself away from the bar'],
-      videoTitle: 'Bench Press Arch & Drive'
-    },
-    {
-      lift: 'The Deadlift',
-      description: 'Sumo stance deadlift prioritizing wedge and slack pulling.',
-      cues: ['Hips close to the bar', 'Pull the slack out before initiating', 'Push the floor away (leg press)', 'Squeeze glutes at lockout, no overextension'],
-      videoTitle: 'Sumo Wedge Technique'
-    }
-  ];
-
-  return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-12">
-      <div className="mb-8">
-        <h2 className="text-3xl font-black text-white uppercase tracking-tight">Form & <span className="text-red-500">Technique</span></h2>
-        <p className="text-zinc-400 mt-2 max-w-2xl">Instructional breakdowns of the "Big Three". Perfect practice makes perfect execution on the platform.</p>
-      </div>
-
-      {techniques.map((tech, idx) => (
-        <div key={idx} className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col lg:flex-row shadow-xl">
-          {/* Video Side */}
-          <div className="lg:w-1/2 p-2">
-            <div className="h-full min-h-[300px] w-full bg-zinc-950 rounded-xl relative flex items-center justify-center border border-zinc-800/50 group overflow-hidden">
-               <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-zinc-700 via-zinc-950 to-zinc-950"></div>
-               <div className="relative z-10 flex flex-col items-center">
-                 <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform shadow-lg shadow-red-600/30">
-                   <Play className="w-8 h-8 text-white fill-current ml-1" />
-                 </div>
-                 <p className="text-zinc-400 font-medium mt-4 text-sm uppercase tracking-widest">{tech.videoTitle}</p>
-               </div>
-            </div>
-          </div>
-          
-          {/* Content Side */}
-          <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
-            <h3 className="text-4xl font-black text-white mb-4 uppercase tracking-tighter">{tech.lift}</h3>
-            <p className="text-zinc-400 text-lg mb-8 leading-relaxed">
-              {tech.description}
-            </p>
-            
-            <div>
-              <h4 className="text-white font-bold mb-4 flex items-center gap-2">
-                <CheckCircle2 className="text-red-500 w-5 h-5" /> 
-                Key Execution Cues
-              </h4>
-              <ul className="space-y-3">
-                {tech.cues.map((cue, cIdx) => (
-                  <li key={cIdx} className="flex items-start gap-3">
-                    <span className="text-red-500 font-black text-sm mt-1">{cIdx + 1}.</span>
-                    <span className="text-zinc-300">{cue}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
-
-export default function App() {
-  const [activeTab, setActiveTab] = useState('lifts');
-
-  return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans selection:bg-red-500/30">
-      <Header activeTab={activeTab} setActiveTab={setActiveTab} />
-      
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {activeTab === 'lifts' && <MyLiftsTab />}
-        {activeTab === 'program' && <MyProgramTab />}
-        {activeTab === 'split' && <TrainingSplitTab />}
-        {activeTab === 'technique' && <TechniqueTab />}
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-zinc-900 bg-zinc-950 mt-12 py-12">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-             <Dumbbell className="w-5 h-5 text-red-600" />
-             <span className="font-black text-white uppercase tracking-wider">Strength<span className="text-red-600">Vault</span></span>
-          </div>
-          <p className="text-zinc-500 text-sm">© {new Date().getFullYear()} Powerlifting Portfolio. All rights reserved.</p>
-        </div>
-      </footer>
-    </div>
-  );
+const tabs = [ ['lifts','Best lifts'], ['program','My program'], ['split','Training split'], ['technique','Technique'] ];
+function Header({ active, onChange }) {
+  return <header className="site-header"><div className="shell nav-shell">
+    <button className="brand" onClick={() => onChange('lifts')} aria-label="Alif Powerlifting home"><span className="brand-mark">A<span>.</span></span><span>ALIF<span className="brand-sub">POWERLIFTING</span></span></button>
+    <nav aria-label="Main navigation">{tabs.map(([id,label]) => <button key={id} aria-current={active === id ? 'page' : undefined} className={active === id ? 'nav-active' : ''} onClick={() => onChange(id)}>{label}</button>)}</nav>
+    <span className="nav-tag">STRENGTH / SBD</span>
+  </div></header>;
+}
+function Barbell() {
+  return <svg className="barbell" viewBox="0 0 560 330" aria-hidden="true"><defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#92929a"/><stop offset=".45" stopColor="#37373e"/><stop offset="1" stopColor="#141419"/></linearGradient><linearGradient id="plate"><stop stopColor="#450b10"/><stop offset=".55" stopColor="#b71925"/><stop offset="1" stopColor="#650c14"/></linearGradient></defs><g transform="rotate(-24 280 165)"><rect x="12" y="155" width="536" height="20" rx="5" fill="url(#metal)"/>{[65,91,117,395,421,447].map((x,i)=><g key={x}><rect x={x} y={i===0||i===5?82:54} width="24" height={i===0||i===5?166:222} rx="9" fill="url(#plate)" stroke="#e33b46" strokeOpacity=".45"/><path d={`M${x+5} 92 V238`} stroke="#ff8189" opacity=".16" strokeWidth="2"/></g>)}<rect x="151" y="151" width="15" height="28" rx="3" fill="url(#metal)"/><rect x="376" y="151" width="15" height="28" rx="3" fill="url(#metal)"/><path d="M205 160 H350 M205 169 H350" stroke="#a5a5ad" opacity=".4" strokeDasharray="2 4"/></g></svg>;
+}
+function Hero({ onChange }) {
+  return <><section className="hero"><div className="hero-art"><span className="art-number">505</span><Barbell/><span className="art-caption">SQUAT / BENCH / DEADLIFT</span></div><div className="hero-copy"><span className="eyebrow"><i/> THE STRENGTH JOURNAL</span><h1>BUILT FOR<br/><em>STRENGTH.</em></h1><p>Alif Powerlifting. A personal record of the work, the discipline and the pursuit of stronger lifts.</p><div className="hero-actions"><button className="primary" onClick={() => document.getElementById('lift-gallery')?.scrollIntoView({behavior:'smooth'})}>Explore my lifts <span>↘</span></button><button className="secondary" onClick={() => onChange('program')}>View my program <span>↗</span></button></div></div></section><section className="stats" aria-label="Best recorded lifts">{[['01','Squat','210'],['02','Bench press','80'],['03','Deadlift','215'],['Σ','Combined best lifts','505']].map(([n,label,weight],i)=><div className={'stat '+(i===3?'stat-total':'')} key={label}><div className="stat-label"><span>{label}</span><small>{n}</small></div><strong>{weight}<span> kg</span></strong><small>{i===3?'Sum of individual bests':'Recorded best'}</small></div>)}</section></>;
+}
+function SectionHeading({ kicker, title, accent, description }) { return <div className="section-heading"><span className="eyebrow">{kicker}</span><h2>{title} <em>{accent}</em></h2><p>{description}</p></div>; }
+function LiftCard({ lift }) {
+  const [open,setOpen] = useState(false);
+  const [name,weight] = lift.title.split(' - ');
+  return <article className="lift-card"><div className="lift-poster"><span className="poster-index">LIFT / {String(lift.id).padStart(2,'0')}</span>{lift.pr && <span className="pr-tag">PR</span>}<span className="poster-weight">{weight?.split('kg')[0]}<small>KG</small></span><span className="poster-name">{name}</span>{lift.igUrl && <button className="play" aria-label={`Watch ${lift.title}`} aria-expanded={open} onClick={() => setOpen(!open)}>{open?'×':'▶'}</button>}</div><div className="lift-info"><h3>{lift.title}</h3><p>{lift.date}</p>{lift.igUrl && <a href={lift.igUrl} target="_blank" rel="noreferrer">Instagram ↗</a>}</div>{open && lift.igUrl && <div className="embed"><InstagramEmbed url={lift.igUrl} width="100%"/><button className="secondary" onClick={()=>setOpen(false)}>Close video</button></div>}</article>;
+}
+function Lifts({ onChange }) {
+  const [filter,setFilter] = useState('All');
+  const visible = lifts.filter(l => filter==='All'||(filter==='PRs'?l.pr:l.title.startsWith(filter)));
+  return <><Hero onChange={onChange}/><section id="lift-gallery" className="content-section"><SectionHeading kicker="01 / THE PLATFORM" title="THE LIFT" accent="ARCHIVE." description="Personal records and recent training lifts. Select a card to load its original Instagram video."/><div className="filters" aria-label="Filter lifts">{['All','Squat','Bench Press','Deadlift','PRs'].map(f=><button key={f} className={filter===f?'selected':''} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="lift-grid">{visible.map(l=><LiftCard key={l.id} lift={l}/>)}</div></section></>;
+}
+function Week({ days }) {
+  const [expanded,setExpanded] = useState([0]);
+  return <div className="week"><div className="week-toolbar"><span>WEEKLY SCHEDULE / 07 DAYS</span><button className="text-button" onClick={()=>setExpanded(expanded.length===days.length?[]:days.map((_,i)=>i))}>{expanded.length===days.length?'Collapse all':'Expand all'}</button></div>{days.map((day,i)=>{const open=expanded.includes(i);return <article key={i} className={'day '+(day.isRest?'rest':'')}><button className="day-toggle" aria-expanded={open} onClick={()=>setExpanded(old=>old.includes(i)?old.filter(n=>n!==i):[...old,i])}><span className="day-number">{String(i+1).padStart(2,'0')}</span><span className="day-title"><small>{day.isRest?'RECOVERY':'TRAINING DAY'}</small><strong>{day.title}</strong><span>{day.focus}</span></span><span className="day-count">{day.exercises.length} exercises</span><span className="chevron">{open?'−':'+'}</span></button>{open&&<div className="day-body">{(day.note||day.Ps)&&<p className="day-note">{day.note||day.Ps}</p>}<div className="exercise-head"><span>EXERCISE</span><span>SETS / REPS</span></div>{day.exercises.map((ex,j)=><div key={j} className={'exercise '+(ex.isSBD?'sbd':'')}><span>{ex.name}{ex.isSBD&&<small> SBD</small>}</span><strong>{ex.sets}</strong></div>)}</div>}</article>})}</div>;
+}
+function Program() {
+  const [selected,setSelected] = useState(1);
+  const block=blocks.find(b=>b.id===selected);
+  return <section className="page-section"><SectionHeading kicker="02 / THE PROCESS" title="13 WEEKS." accent="ONE GOAL." description="Three training blocks building toward a PR or mock meet. Select a block to see the corresponding main-lift prescription."/><div className="timeline">{blocks.map(b=><button key={b.id} aria-pressed={selected===b.id} className={'block-card '+(selected===b.id?'block-active':'')} onClick={()=>setSelected(b.id)}><span className="block-meta">BLOCK 0{b.id} <span>{b.duration}</span></span><h3>{b.name.split(': ')[1]}</h3><p>{b.description}</p><span className="block-scheme">{b.sbdScheme.split(' (')[0]}</span><small>{b.volume} / {b.intensity}</small></button>)}</div><div className="goal"><span>FINISH LINE / WEEK 13</span><strong>PR TEST / MOCK MEET</strong><p>Viewing {block.name}</p></div><Week days={getProgram(block)}/></section>;
+}
+function Split(){return <section className="page-section"><SectionHeading kicker="03 / THE ROUTINE" title="TRAINING" accent="SPLIT." description="Hypertrophy and strength training for casual and intermediate athletes. The original seven-day routine is shown below."/><Week days={casualProgram}/></section>}
+function Technique(){return <section className="page-section"><SectionHeading kicker="04 / THE DETAILS" title="FORM &" accent="TECHNIQUE." description="Execution cues for the big three. Technique videos will be added when available."/><div className="tech-list">{techniques.map((t,i)=><article className="tech-card" key={t.lift}><div className="tech-art"><span>TECHNIQUE / 0{i+1}</span><strong>{['SQ','BP','DL'][i]}</strong><small>VIDEO COMING SOON</small></div><div className="tech-content"><h3>{t.lift}</h3><p>{t.description}</p><h4>EXECUTION CUES</h4><ol>{t.cues.map(c=><li key={c}>{c}</li>)}</ol></div></article>)}</div></section>}
+export default function App(){
+  const [active,setActive]=useState('lifts');
+  function change(id){setActive(id);window.scrollTo({top:0,behavior:'auto'});}
+  return <><Header active={active} onChange={change}/><main className="shell" key={active}>{active==='lifts'&&<Lifts onChange={change}/>} {active==='program'&&<Program/>} {active==='split'&&<Split/>} {active==='technique'&&<Technique/>}</main><footer className="site-footer"><div className="shell footer-inner"><strong>ALIF<span>.</span> POWERLIFTING</strong><span>STRENGTH IS A PROCESS.</span><small>© {new Date().getFullYear()} Alif Powerlifting</small></div></footer></>;
 }
