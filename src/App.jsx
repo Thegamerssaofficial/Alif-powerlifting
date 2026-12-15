@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { InstagramEmbed } from 'react-social-media-embed';
 import './App.css';
+import { supabase } from './supabase';
+import AuthPanel from './AuthPanel';
 
 const lifts = [
     { id: 1, title: 'Squat - 210kg (463 lbs)', date: 'Feb 12, 2026', pr: true, igUrl: 'https://www.instagram.com/p/DUpOwMZjC8V/' },
@@ -9,35 +11,6 @@ const lifts = [
     { id: 4, title: 'Squat - 200kg (440 lbs)', date: 'Sep 15, 2026', pr: false, igUrl: 'https://www.instagram.com/p/DdTwqpdTM2b/' },
     { id: 5, title: 'Deadlift - 200kg x 2 reps', date: 'Sep 17, 2026', pr: false, igUrl: 'https://www.instagram.com/p/DdYMu1PzJNj/' },
     { id: 6, title: 'Bench Press - 72.5kg x 3 reps', date: 'Aug 27, 2026', pr: false, igUrl: 'https://www.instagram.com/p/DOVqrJQjKKk/' },
-  ];
-const blocks = [
-    {
-      id: 1,
-      name: 'Block 1: Hypertrophy',
-      duration: '5 Weeks',
-      volume: 'High Volume',
-      intensity: 'Low Intensity',
-      sbdScheme: '5 sets x 5 reps (High Volume / Low Intensity)',
-      description: 'Building work capacity, muscle mass, and technical consistency on SBD.',
-    },
-    {
-      id: 2,
-      name: 'Block 2: Strength',
-      duration: '4 Weeks',
-      volume: 'Low Volume',
-      intensity: 'Med–High Intensity',
-      sbdScheme: '3 sets x 3 reps (Low Volume / Med-High Intensity)',
-      description: 'Transitioning hypertrophy gains into maximal force production under heavier loads.',
-    },
-    {
-      id: 3,
-      name: 'Block 3: Peaking',
-      duration: '4 Weeks',
-      volume: 'Lowest Volume',
-      intensity: 'Max Intensity',
-      sbdScheme: '1 Heavy Rep or 2 x 2 (Lowest Volume / Max Intensity)',
-      description: 'Dissipating fatigue and mastering maximal attempts. Ends with PR / Mock Meet!',
-    }
   ];
 const casualProgram = [
     {
@@ -140,97 +113,12 @@ const techniques = [
       videoTitle: 'Sumo Wedge Technique'
     }
   ];
-function getProgram(currentBlock) { return [
-    {
-      day: 'Day 1',
-      title: 'Push Day',
-      focus: 'Upper Body Primary (Chest, Shoulders, Triceps)',
-      exercises: [
-        { name: 'Comp Bench Press (SBD)', sets: currentBlock.sbdScheme, isSBD: true },
-        { name: 'Incline Dumbbell Bench Press', sets: '4 x 8 @ 65%' },
-        { name: 'Shoulder Press', sets: '3 x 10' },
-        { name: 'Rear Delt Flyes', sets: '3 x 12' },
-        { name: 'Lateral Raises', sets: '3 x 12' },
-        { name: 'Tricep Extensions', sets: '3 x 12' },
-        { name: 'Skull Crushers', sets: '3 x 12' }
-      ]
-    },
-    {
-      day: 'Day 2',
-      title: 'Squat, Deadlift & Accessories',
-      focus: 'Squat Priority & Leg Accessories',
-      note: 'PS: Light deadlift including alternatives',
-      exercises: [
-        { name: 'Comp Squat (SBD)', sets: currentBlock.sbdScheme, isSBD: true },
-        { name: 'Light / Pause Deadlift (SBD Alt)', sets: '3 x 5 @ RPE 6-7', isSBD: true },
-        { name: 'Bulgarian Split Squats', sets: '3 x 10 / leg' },
-        { name: 'Leg Extensions', sets: '3 x 12' },
-        { name: 'Core Variations', sets: '3 x 15' }
-      ]
-    },
-    {
-      day: 'Day 3',
-      title: 'Pull Day with Bench Press & Accessories',
-      focus: 'Upper Body Pull & Bench',
-      exercises: [
-        { name: 'Comp Bench Press (SBD)', sets: currentBlock.sbdScheme, isSBD: true },
-        { name: 'Lat Pulldowns', sets: '4 x 10' },
-        { name: 'Chest Supported Rows', sets: '4 x 10' },
-        { name: 'Face Pulls', sets: '3 x 15' },
-        { name: 'Bicep Curls', sets: '3 x 12' }
-      ]
-    },
-    {
-      day: 'Day 4',
-      title: 'Rest & Active Recovery',
-      focus: 'Recovery',
-      isRest: true,
-      exercises: [
-        { name: 'Light Cardio', sets: '20-30 mins' },
-        { name: 'Mobility Routine', sets: '15 mins' }
-      ]
-    },
-    {
-      day: 'Day 5',
-      title: 'Lower Body Power & Accessories',
-      focus: 'Deadlift Priority & Squat Accessories',
-      exercises: [
-        { name: 'Comp Deadlift (SBD)', sets: currentBlock.sbdScheme, isSBD: true },
-        { name: 'Tempo Squat (3-0-0) (SBD)', sets: '3 x 5 @ 65-70%', isSBD: true },
-        { name: 'Hamstring Curls', sets: '3 x 12' },
-        { name: 'RDLs / Back Extensions', sets: '3 x 10' }
-      ]
-    },
-    {
-      day: 'Day 6',
-      title: 'Upper Body Power with Bench Press & Arm Accessories',
-      focus: 'Bench & Arms Focus',
-      exercises: [
-        { name: 'Comp Bench Press (SBD)', sets: currentBlock.sbdScheme, isSBD: true },
-        { name: 'Close Grip Bench Press', sets: '3 x 8 @ 70%' },
-        { name: 'Hammer Curls', sets: '3 x 12' },
-        { name: 'Overhead Tricep Extensions', sets: '3 x 12' },
-        { name: 'Lateral Raises', sets: '3 x 15' }
-      ]
-    },
-    {
-      day: 'Day 7',
-      title: 'Rest & Active Recovery',
-      focus: 'Recovery',
-      isRest: true,
-      exercises: [
-        { name: 'Light Cardio', sets: '20-30 mins' },
-        { name: 'Mobility Routine', sets: '15 mins' }
-      ]
-    },
-  ]; }
-
 const tabs = [ ['lifts','Best lifts'], ['program','My program'], ['split','Training split'], ['technique','Technique'] ];
-function Header({ active, onChange }) {
+function Header({ active, onChange, session }) {
   return <header className="site-header"><div className="shell nav-shell">
     <button className="brand" onClick={() => onChange('lifts')} aria-label="Alif Powerlifting home"><span className="brand-mark">A<span>.</span></span><span>ALIF<span className="brand-sub">POWERLIFTING</span></span></button>
     <nav aria-label="Main navigation">{tabs.map(([id,label]) => <button key={id} aria-current={active === id ? 'page' : undefined} className={active === id ? 'nav-active' : ''} onClick={() => onChange(id)}>{label}</button>)}</nav>
-    <span className="nav-tag">STRENGTH / SBD</span>
+    <button className="secondary account-link" onClick={()=>onChange('account')}>{session ? 'My account' : 'Sign in'}</button>
   </div></header>;
 }
 function Barbell() {
@@ -254,15 +142,43 @@ function Week({ days }) {
   const [expanded,setExpanded] = useState([0]);
   return <div className="week"><div className="week-toolbar"><span>WEEKLY SCHEDULE / 07 DAYS</span><button className="text-button" onClick={()=>setExpanded(expanded.length===days.length?[]:days.map((_,i)=>i))}>{expanded.length===days.length?'Collapse all':'Expand all'}</button></div>{days.map((day,i)=>{const open=expanded.includes(i);return <article key={i} className={'day '+(day.isRest?'rest':'')}><button className="day-toggle" aria-expanded={open} onClick={()=>setExpanded(old=>old.includes(i)?old.filter(n=>n!==i):[...old,i])}><span className="day-number">{String(i+1).padStart(2,'0')}</span><span className="day-title"><small>{day.isRest?'RECOVERY':'TRAINING DAY'}</small><strong>{day.title}</strong><span>{day.focus}</span></span><span className="day-count">{day.exercises.length} exercises</span><span className="chevron">{open?'−':'+'}</span></button>{open&&<div className="day-body">{(day.note||day.Ps)&&<p className="day-note">{day.note||day.Ps}</p>}<div className="exercise-head"><span>EXERCISE</span><span>SETS / REPS</span></div>{day.exercises.map((ex,j)=><div key={j} className={'exercise '+(ex.isSBD?'sbd':'')}><span>{ex.name}{ex.isSBD&&<small> SBD</small>}</span><strong>{ex.sets}</strong></div>)}</div>}</article>})}</div>;
 }
-function Program() {
+function Program({ data }) {
+  const { blocks, daysByBlock } = data;
   const [selected,setSelected] = useState(1);
   const block=blocks.find(b=>b.id===selected);
-  return <section className="page-section"><SectionHeading kicker="02 / THE PROCESS" title="13 WEEKS." accent="ONE GOAL." description="Three training blocks building toward a PR or mock meet. Select a block to see the corresponding main-lift prescription."/><div className="timeline">{blocks.map(b=><button key={b.id} aria-pressed={selected===b.id} className={'block-card '+(selected===b.id?'block-active':'')} onClick={()=>setSelected(b.id)}><span className="block-meta">BLOCK 0{b.id} <span>{b.duration}</span></span><h3>{b.name.split(': ')[1]}</h3><p>{b.description}</p><span className="block-scheme">{b.sbdScheme.split(' (')[0]}</span><small>{b.volume} / {b.intensity}</small></button>)}</div><div className="goal"><span>FINISH LINE / WEEK 13</span><strong>PR TEST / MOCK MEET</strong><p>Viewing {block.name}</p></div><Week days={getProgram(block)}/></section>;
+  return <section className="page-section"><SectionHeading kicker="02 / THE PROCESS" title="13 WEEKS." accent="ONE GOAL." description="Three training blocks building toward a PR or mock meet. Select a block to see the corresponding main-lift prescription."/><div className="timeline">{blocks.map(b=><button key={b.id} aria-pressed={selected===b.id} className={'block-card '+(selected===b.id?'block-active':'')} onClick={()=>setSelected(b.id)}><span className="block-meta">BLOCK 0{b.id} <span>{b.duration}</span></span><h3>{b.name.split(': ')[1]}</h3><p>{b.description}</p><span className="block-scheme">{b.sbdScheme.split(' (')[0]}</span><small>{b.volume} / {b.intensity}</small></button>)}</div><div className="goal"><span>FINISH LINE / WEEK 13</span><strong>PR TEST / MOCK MEET</strong><p>Viewing {block.name}</p></div><Week days={daysByBlock[block.id]}/></section>;
 }
 function Split(){return <section className="page-section"><SectionHeading kicker="03 / THE ROUTINE" title="TRAINING" accent="SPLIT." description="Hypertrophy and strength training for casual and intermediate athletes. The original seven-day routine is shown below."/><Week days={casualProgram}/></section>}
 function Technique(){return <section className="page-section"><SectionHeading kicker="04 / THE DETAILS" title="FORM &" accent="TECHNIQUE." description="Execution cues for the big three. Technique videos will be added when available."/><div className="tech-list">{techniques.map((t,i)=><article className="tech-card" key={t.lift}><div className="tech-art"><span>TECHNIQUE / 0{i+1}</span><strong>{['SQ','BP','DL'][i]}</strong><small>VIDEO COMING SOON</small></div><div className="tech-content"><h3>{t.lift}</h3><p>{t.description}</p><h4>EXECUTION CUES</h4><ol>{t.cues.map(c=><li key={c}>{c}</li>)}</ol></div></article>)}</div></section>}
+function Premium({ session, ready, onChange }) {
+  const [result, setResult] = useState(null);
+  const [attempt, setAttempt] = useState(0);
+  const uid = session?.user.id;
+  useEffect(() => {
+    if (!uid) return;
+    let live = true;
+    supabase.from('premium_programs').select('content').eq('id','strength-13').maybeSingle().then(({data,error})=>{
+      if(live) setResult({uid, attempt, data:data?.content, error:error?.message});
+    });
+    return ()=>{live=false;};
+  },[uid,attempt]);
+  const current = result?.uid===uid && result?.attempt===attempt ? result : null;
+  if (uid && current?.data) return <Program data={current.data}/>;
+  return <section className="page-section"><SectionHeading kicker="02 / PREMIUM PROGRAM" title="13 WEEKS." accent="ONE GOAL." description="Three training phases: hypertrophy, strength and peaking."/><div className="auth-card"><span className="eyebrow">MEMBERS ONLY / LOCKED</span><h3>{!ready || (uid && !current) ? 'Checking access…' : 'Unlock the full program'}</h3><p>{!uid ? 'Sign in or create an account to continue.' : 'Your account needs a verified program purchase. Payments are not available yet.'}</p>{current?.error && <p role="alert">Unable to check access: {current.error}</p>}{!uid ? <button className="primary" onClick={()=>onChange('account')}>Sign in / Register</button> : <button className="secondary" onClick={()=>setAttempt(x=>x+1)}>Refresh access</button>}</div></section>;
+}
 export default function App(){
   const [active,setActive]=useState('lifts');
+  const [session,setSession]=useState(null);
+  const [ready,setReady]=useState(false);
+  const [recovery,setRecovery]=useState(false);
+  useEffect(()=>{
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((event,next)=>{
+      setSession(next); setReady(true);
+      if(event==='PASSWORD_RECOVERY'){setRecovery(true);setActive('account');}
+      if(event==='SIGNED_OUT')setRecovery(false);
+    });
+    return ()=>subscription.unsubscribe();
+  },[]);
   function change(id){setActive(id);window.scrollTo({top:0,behavior:'auto'});}
-  return <><Header active={active} onChange={change}/><main className="shell" key={active}>{active==='lifts'&&<Lifts onChange={change}/>} {active==='program'&&<Program/>} {active==='split'&&<Split/>} {active==='technique'&&<Technique/>}</main><footer className="site-footer"><div className="shell footer-inner"><strong>ALIF<span>.</span> POWERLIFTING</strong><span>STRENGTH IS A PROCESS.</span><small>© {new Date().getFullYear()} Alif Powerlifting</small></div></footer></>;
+  return <><Header active={active} onChange={change} session={session}/><main className="shell" key={active}>{active==='lifts'&&<Lifts onChange={change}/>} {active==='program'&&<Premium key={session?.user.id || 'guest'} session={session} ready={ready} onChange={change}/>} {active==='split'&&<Split/>} {active==='technique'&&<Technique/>} {active==='account'&&<AuthPanel session={session} ready={ready} recovery={recovery} onRecovered={()=>setRecovery(false)} onProgram={()=>change('program')}/>}</main><footer className="site-footer"><div className="shell footer-inner"><strong>ALIF<span>.</span> POWERLIFTING</strong><span>STRENGTH IS A PROCESS.</span><small>© {new Date().getFullYear()} Alif Powerlifting</small></div></footer></>;
 }
